@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MU CSIT Hub - Surkhet</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #333; }
+        header { background: #1e3a8a; color: white; padding: 20px; text-align: center; }
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+        .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { display: inline-block; background: #2563eb; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MU B.Sc. CSIT Hub</h1>
+    <p>Mid-West University, Surkhet </p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>📚 First Semester Notes & Questions</h3>
+        <p>गणित, फिजिक्स, C प्रोग्रामिङ र डिजिटल लजिकका नोट्स र पुराना प्रश्नपत्रहरू।</p>
+        <a href="https://drive.google.com/drive/folders/1zTctl72aEs8TPrpkcMJANqEhlCKx56UI" class="btn">PDF हेर्नुहोस्</a>
+    </div>
+
+    <div class="card">
+        <h3>👨‍🏫 सर र विद्यार्थी जोडिनुहोस्</h3>
+        <p>हाम्रो CSIT कम्युनिटी नेटवर्कमा आफ्नो विवरण दर्ता गर्नुहोस्।</p>
+        <a href="#" class="btn">Join Community</a>
+    </div>
+
+    <div class="card">
+        <h3>📢 कलेज सूचना (Notices)</h3>
+        <p>असाइनमेन्ट, परीक्षा तालिका र ह्याकाथन सम्बन्धी ताजा जानकारी।</p>
+        <a href="https://forms.gle/FqU8kmYaThnZtrdb8" class="btn">सूचना हेर्नुहोस्</a>
+    </div>
+</div>
+
+</body>
+</html>
