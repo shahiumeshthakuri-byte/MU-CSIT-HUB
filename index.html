@@ -1,416 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MU B.Sc. CSIT Portal | Surkhet</title>
-    <style>
-        :root {
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #0f172a;
-            --subtext: #475569;
-            --border: #e2e8f0;
-            --primary: #2563eb;
-            --item-bg: #f8fafc;
-            --notice-bg: #fffbeb;
-            --notice-border: #f59e0b;
-            --notice-title: #b45309;
-        }
-        body.dark {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --subtext: #94a3b8;
-            --border: #334155;
-            --primary: #3b82f6;
-            --item-bg: #0f172a;
-            --notice-bg: #1e293b;
-            --notice-border: #f59e0b;
-            --notice-title: #fbbf24;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.25s, color 0.25s;
-        }
-
-        header {
-            background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
-            color: #ffffff;
-            padding: 14px 15px 38px;
-            text-align: center;
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
-            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.25);
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 580px;
-            margin: 0 auto 12px;
-            font-size: 12px;
-        }
-        .uni-tag {
-            background: rgba(255,255,255,0.15);
-            padding: 4px 10px;
-            border-radius: 12px;
-        }
-        .theme-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: #ffffff;
-            padding: 5px 12px;
-            border-radius: 15px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        .brand {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        .logo-ring {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: #ffffff;
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-        .logo-ring img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 50%;
-        }
-        .logo-fallback {
-            display: none;
-            color: #1e3a8a;
-            font-weight: 800;
-            font-size: 18px;
-        }
-        header h1 { font-size: 23px; font-weight: 700; letter-spacing: 0.2px; }
-        header p { font-size: 13px; opacity: 0.9; }
-        .badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 12px;
-            margin-top: 8px;
-        }
-
-        .tabs {
-            display: flex;
-            background: var(--card);
-            max-width: 580px;
-            margin: -22px auto 15px;
-            padding: 6px;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            width: 92%;
-            gap: 4px;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 10px 4px;
-            border: none;
-            background: transparent;
-            color: var(--subtext);
-            font-weight: 600;
-            font-size: 13px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .tab-btn.active { background: var(--primary); color: #ffffff; }
-
-        .container { max-width: 600px; margin: auto; padding: 0 15px 25px; }
-        .section { display: none; }
-        .section.active { display: block; animation: fadeIn 0.22s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-        .card {
-            background: var(--card);
-            padding: 16px;
-            border-radius: 14px;
-            margin-bottom: 14px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .card h3 { font-size: 16px; margin-bottom: 10px; color: var(--text); }
-
-        .notice-card {
-            background: var(--notice-bg);
-            border-left: 5px solid var(--notice-border);
-            padding: 12px 14px;
-        }
-        .notice-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            gap: 8px;
-        }
-        .notice-head h3 { color: var(--notice-title); font-size: 15px; margin: 0; }
-        .notice-link { font-size: 12px; color: var(--primary); text-decoration: none; font-weight: 600; }
-        .notice-viewport {
-            height: 112px;
-            overflow: hidden;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #ffffff;
-        }
-        .notice-frame {
-            width: 100%;
-            height: 175px;
-            border: none;
-            margin-top: -36px;
-            background: #ffffff;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--item-bg);
-            color: var(--text);
-            font-size: 14px;
-            margin-bottom: 12px;
-            outline: none;
-        }
-        .search-box:focus { border-color: var(--primary); }
-
-        .sub-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--item-bg);
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            margin-bottom: 9px;
-            gap: 10px;
-        }
-        .sub-info strong { display: block; font-size: 14px; margin-bottom: 2px; }
-        .sub-info small { font-size: 12px; color: var(--subtext); }
-        .empty-msg { display: none; text-align: center; font-size: 13px; color: var(--subtext); padding: 12px 0; }
-
-        .btn {
-            background: var(--primary);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            display: inline-block;
-            white-space: nowrap;
-        }
-        .btn-full { display: block; width: 100%; text-align: center; padding: 12px; font-size: 14px; margin-top: 8px; }
-        .btn-green { background: #059669; }
-        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-
-        .countdown-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background: var(--item-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px;
-        }
-        .days-pill {
-            background: var(--primary);
-            color: #ffffff;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
-        th, td { padding: 10px 7px; text-align: left; border-bottom: 1px solid var(--border); }
-        th { background: var(--item-bg); color: var(--primary); }
-        tr.now-class { background: rgba(37, 99, 235, 0.14); font-weight: 600; }
-
-        .share-status {
-            text-align: center;
-            font-size: 12px;
-            color: #059669;
-            margin-top: 8px;
-            min-height: 16px;
-        }
-        .qr-wrap {
-            text-align: center;
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-        }
-        footer { text-align: center; padding: 18px; font-size: 12px; color: var(--subtext); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MU B.Sc. CSIT Portal | Surkhet</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--sub:#475569;--bd:#e2e8f0;--pri:#2563eb;--item:#f8fafc;--nbg:#fffbeb;--ntxt:#b45309}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--sub:#94a3b8;--bd:#334155;--pri:#3b82f6;--item:#0f172a;--nbg:#1e293b;--ntxt:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);color:#fff;padding:14px 15px 38px;text-align:center;border-radius:0 0 24px 24px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;max-width:580px;margin:0 auto 12px;font-size:12px}
+.uni-tag,.theme-btn{background:rgba(255,255,255,.18);color:#fff;padding:5px 11px;border-radius:14px;border:none;font-size:12px;font-weight:600}
+.theme-btn{cursor:pointer}
+.brand{display:flex;flex-direction:column;align-items:center;gap:8px}
+.logo-ring{width:62px;height:62px;border-radius:50%;background:#fff;padding:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo-ring img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.logo-fallback{display:none;color:#1e3a8a;font-weight:800;font-size:18px}
+header h1{font-size:23px}
+header p{font-size:13px;opacity:.9}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:15px;font-size:12px;margin-top:8px}
+.tabs{display:flex;gap:4px;background:var(--card);max-width:580px;width:92%;margin:-22px auto 15px;padding:6px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tab-btn{flex:1;padding:10px 4px;border:none;background:transparent;color:var(--sub);font-weight:600;font-size:13px;border-radius:10px;cursor:pointer}
+.tab-btn.active{background:var(--pri);color:#fff}
+.container{max-width:600px;margin:auto;padding:0 15px 24px}
+.section{display:none}
+.section.active{display:block}
+.card{background:var(--card);padding:16px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card h3{font-size:16px;margin-bottom:10px}
+.notice-card{background:var(--nbg);border-left:5px solid #f59e0b;padding:12px 14px}
+.notice-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.notice-head h3{color:var(--ntxt);font-size:15px;margin:0}
+.notice-link{font-size:12px;color:var(--pri);text-decoration:none;font-weight:600}
+.notice-viewport{height:112px;overflow:hidden;border-radius:8px;border:1px solid var(--bd);background:#fff}
+.notice-frame{width:100%;height:175px;border:none;margin-top:-36px;background:#fff}
+.search-box{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--item);color:var(--text);font-size:14px;margin-bottom:12px;outline:none}
+.sub-item,.countdown-box{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--item);padding:12px;border-radius:10px;border:1px solid var(--bd);margin-bottom:9px}
+.sub-info strong{display:block;font-size:14px}
+.sub-info small{font-size:12px;color:var(--sub)}
+.empty-msg{display:none;text-align:center;font-size:13px;color:var(--sub);padding:10px 0}
+.btn{background:var(--pri);color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;white-space:nowrap}
+.btn-full{display:block;width:100%;text-align:center;padding:12px;font-size:14px;margin-top:8px}
+.btn-green{background:#059669}
+.btn-outline{background:transparent;border:1px solid var(--pri);color:var(--pri)}
+.days-pill{background:var(--pri);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{padding:10px 7px;text-align:left;border-bottom:1px solid var(--bd)}
+th{background:var(--item);color:var(--pri)}
+tr.now-class{background:rgba(37,99,235,.14);font-weight:600}
+.share-status{text-align:center;font-size:12px;color:#059669;margin-top:8px;min-height:16px}
+.qr-wrap{text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+footer{text-align:center;padding:18px;font-size:12px;color:var(--sub)}
+</style>
 </head>
 <body>
-
 <header>
-    <div class="top-bar">
-        <span class="uni-tag">🏛️ MU Surkhet</span>
-        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+  <div class="top-bar">
+    <span class="uni-tag">🏛️ MU Surkhet</span>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+  </div>
+  <div class="brand">
+    <div class="logo-ring">
+      <img src="mu-logo.png" alt="MU Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="logo-fallback">MU</span>
     </div>
-    <div class="brand">
-        <div class="logo-ring">
-            <img src="mu-logo.png" alt="Mid-West University Logo"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <span class="logo-fallback">MU</span>
-        </div>
-        <h1>MU B.Sc. CSIT Portal</h1>
-    </div>
-    <p>Graduate School of Science & Technology</p>
-    <span class="badge">1st Semester • Batch 2083</span>
+    <h1>MU B.Sc. CSIT Portal</h1>
+  </div>
+  <p>Graduate School of Science & Technology</p>
+  <span class="badge">1st Semester • Batch 2083</span>
 </header>
 
 <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('notes', this)">📚 Notes</button>
-    <button class="tab-btn" onclick="openTab('routine', this)">📅 Routine</button>
-    <button class="tab-btn" onclick="openTab('community', this)">🤝 Community</button>
+  <button class="tab-btn active" onclick="openTab('notes',this)">📚 Notes</button>
+  <button class="tab-btn" onclick="openTab('routine',this)">📅 Routine</button>
+  <button class="tab-btn" onclick="openTab('community',this)">🤝 Community</button>
 </div>
 
 <div class="container">
-
-    <div class="card notice-card">
-        <div class="notice-head">
-            <h3>📢 Live Department Notice</h3>
-            <a class="notice-link" href="https://google.com" target="_blank" rel="noopener">Full view ↗</a>
-        </div>
-        <div class="notice-viewport">
-            <iframe class="notice-frame" title="MU CSIT Live Notice"
-                    <div id="community" class="section">
-        <div class="card">
-            <h3>🤝 Faculty & Student Network</h3>
-            <p style="font-size: 14px; color: var(--subtext); margin-bottom: 12px;">
-                Teachers can share chapter notes and students can stay connected.
-            </p>
-            <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-full btn-green">📝 Register / Join Community</a>
-            <button onclick="shareSite()" class="btn btn-full btn-outline">📤 Share Portal with Classmates</button>
-            <button onclick="copyPortalLink()" class="btn btn-full btn-outline">🔗 Copy Direct Website Link</button>
-            <p class="share-status" id="shareStatus"></p>
-
-            <div class="qr-wrap" id="qrWrap">
-                <p style="font-size: 12px; color: var(--subtext); margin-bottom: 8px;">📱 Scan to open MU CSIT Portal:</p>
-                <img src="chrome_qrcode_1796604381170.png" width="160" height="160" alt="MU CSIT Portal QR"
-                     style="border-radius: 8px; border: 4px solid white;"
-                     onerror="document.getElementById('qrWrap').style.display='none'">
-            </div>
-        </div>
+  <div class="card notice-card">
+    <div class="notice-head">
+      <h3>📢 Live Department Notice</h3>
+      <a class="notice-link" href="https://google.com" target="_blank" rel="noopener">Full view ↗</a>
     </div>
+    <div class="notice-viewport">
+      <iframe class="notice-frame" title="MU CSIT Live Notice" src="https://google.com"></iframe>
+    </div>
+  </div>
 
+  <div id="notes" class="section active">
+    <div class="card">
+      <h3>📖 Course Materials</h3>
+      <input class="search-box" id="searchInput" oninput="filterSubjects()" placeholder="🔍 Search subject (Math, C, Physics, Logic, IT)...">
+      <div id="subjectList">
+        <div class="sub-item"><div class="sub-info"><strong>Basic Mathematics I</strong><small>Notes, Syllabus & MU Past Questions</small></div><a class="btn" href="https://google.com" target="_blank" rel="noopener">Open</a></div>
+        <div class="sub-item"><div class="sub-info"><strong>Programming in C</strong><small>Lab Programs, Notes & Old Papers</small></div><a class="btn" href="https://google.com" target="_blank" rel="noopener">Open</a></div>
+        <div class="sub-item"><div class="sub-info"><strong>Physics</strong><small>Chapter PDFs & Question Bank</small></div><a class="btn" href="https://google.com" target="_blank" rel="noopener">Open</a></div>
+        <div class="sub-item"><div class="sub-info"><strong>Digital Logic</strong><small>Slides, Logic Gates & Past Papers</small></div><a class="btn" href="https://google.com" target="_blank" rel="noopener">Open</a></div>
+        <div class="sub-item"><div class="sub-info"><strong>Fundamentals of IT</strong><small>Unit Notes & Exam Questions</small></div><a class="btn" href="https://google.com" target="_blank" rel="noopener">Open</a></div>
+      </div>
+      <p class="empty-msg" id="emptyMsg">कुनै विषय भेटिएन।</p>
+    </div>
+    <div class="card">
+      <h3>📝 Syllabus & Exam Tracker</h3>
+      <div class="countdown-box">
+        <div><strong style="font-size:14px;display:block">1st Sem Target Exam</strong><small style="color:var(--sub)" id="examDateLabel"></small></div>
+        <span class="days-pill" id="daysLeft">-- days</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="routine" class="section">
+    <div class="card">
+      <h3>⏰ Daily Class Schedule (10:00 AM)</h3>
+      <p style="font-size:13px;color:var(--sub);margin-bottom:8px">Sunday – Friday (GSST Building, Surkhet)</p>
+      <table>
+        <tr><th>Period</th><th>Time</th><th>Subject</th></tr>
+        <tr data-start="600" data-end="660"><td>1st</td><td>10:00 – 11:00</td><td>IT Fundamental</td></tr>
+        <tr data-start="660" data-end="720"><td>2nd</td><td>11:00 – 12:00</td><td>Programming with C</td></tr>
+        <tr data-start="720" data-end="780"><td>3rd</td><td>12:00 – 01:00</td><td>Digital Logic</td></tr>
+        <tr data-start="780" data-end="840"><td>4th</td><td>01:00 – 02:00</td><td>Fundamental of Math</td></tr>
+        <tr data-start="840" data-end="900"><td>5th</td><td>02:00 – 03:00</td><td>Fundamental of Physics</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="community" class="section">
+    <div class="card">
+      <h3>🤝 Faculty & Student Network</h3>
+      <p style="font-size:14px;color:var(--sub);margin-bottom:12px">Teachers can share chapter notes and students can stay connected.</p>
+      <a class="btn btn-full btn-green" href="https://forms.gle" target="_blank" rel="noopener">📝 Register / Join Community</a>
+      <button class="btn btn-full btn-outline" onclick="shareSite()">📤 Share Portal with Classmates</button>
+      <button class="btn btn-full btn-outline" onclick="copyPortalLink()">🔗 Copy Direct Website Link</button>
+      <p class="share-status" id="shareStatus"></p>
+      <div class="qr-wrap" id="qrWrap">
+        <p style="font-size:12px;color:var(--sub);margin-bottom:8px">📱 Scan to open MU CSIT Portal:</p>
+        <img src="chrome_qrcode_1796604381170.png" width="160" height="160" alt="MU CSIT Portal QR" style="border-radius:8px;border:4px solid #fff" onerror="document.getElementById('qrWrap').style.display='none'">
+      </div>
+    </div>
+  </div>
 </div>
 
 <footer>
-    <p>Mid-West University • B.Sc. CSIT Student Initiative</p>
-    <p style="margin-top: 4px;">Designed & Developed by <strong>Umesh Shahi</strong></p>
+  <p>Mid-West University • B.Sc. CSIT Student Initiative</p>
+  <p style="margin-top:4px">Designed & Developed by <strong>Umesh Shahi</strong></p>
 </footer>
 
 <script>
-    const PORTAL_URL = window.location.protocol.startsWith('http')
-        ? window.location.origin + window.location.pathname
-        : 'https://github.io';
-    const EXAM_DATE = '2027-04-15';
-
-    function openTab(tabId, btn) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    function applyTheme(isDark) {
-        document.body.classList.toggle('dark', isDark);
-        document.getElementById('themeBtn').innerText = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-    }
-
-    function toggleTheme() {
-        const isDark = !document.body.classList.contains('dark');
-        applyTheme(isDark);
-        localStorage.setItem('mu_csit_dark', isDark ? '1' : '0');
-    }
-
-    function filterSubjects() {
-        const query = document.getElementById('searchInput').value.trim().toLowerCase();
-        let shown = 0;
-        document.querySelectorAll('.sub-item').forEach(item => {
-            const match = item.innerText.toLowerCase().includes(query);
-            item.style.display = match ? 'flex' : 'none';
-            if (match) shown++;
-        });
-        document.getElementById('emptyMsg').style.display = shown === 0 ? 'block' : 'none';
-    }
-
-    function highlightCurrentClass() {
-        const now = new Date();
-        if (now.getDay() === 6) return;
-        const mins = now.getHours() * 60 + now.getMinutes();
-        document.querySelectorAll('tr[data-start]').forEach(row => {
-            const start = Number(row.dataset.start);
-            const end = Number(row.dataset.end);
-            row.classList.toggle('now-class', mins >= start && mins < end);
-        });
-    }
-
-    function updateCountdown() {
-        const target = new Date(EXAM_DATE + 'T00:00:00');
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const diff = Math.ceil((target - today) / 86400000);
-        document.getElementById('examDateLabel').innerText = 'Target: ' + EXAM_DATE;
-        document.getElementById('daysLeft').innerText = diff > 0 ? diff + ' days' : 'Exam time';
-    }
-
-    function setShareStatus(msg) {
-        document.getElementById('shareStatus').innerText = msg;
-    }
-
-    function copyPortalLink() {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(PORTAL_URL)
-                .then(() => setShareStatus('लिंक कपी भयो: ' + PORTAL_URL))
-                .catch(() => prompt('यो लिंक कपी गर:', PORTAL_URL));
-        } else {
-            prompt('यो लिंक कपी गर:', PORTAL_URL);
-        }
-    }
-
-    function shareSite() {
-        if (navigator.share) {
-            navigator.share({
-                title: 'MU B.Sc. CSIT Portal',
-                text: 'MU B.Sc. CSIT 1st Semester Notes, Routine & Notice:',
-                url: PORTAL_URL
-            }).catch(() => {});
-        } else {
-            copyPortalLink();
-        }
-    }
-
-    applyTheme(localStorage.getItem('mu_csit_dark') === '1');
-    highlightCurrentClass();
-    updateCountdown();
-</script>
-
-</body>
-    </html>
-    
