@@ -32,8 +32,8 @@ header p{font-size:13px;opacity:.9}
 .notice-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .notice-head h3{color:var(--ntxt);font-size:15px;margin:0}
 .notice-link{font-size:12px;color:var(--pri);text-decoration:none;font-weight:600}
-.notice-viewport{height:112px;overflow:hidden;border-radius:8px;border:1px solid var(--bd);background:#fff}
-.notice-frame{width:100%;height:175px;border:none;margin-top:-36px;background:#fff}
+.notice-viewport{height:118px;overflow:hidden;border-radius:8px;border:1px solid var(--bd);background:#fff}
+.notice-frame{width:100%;height:190px;border:none;margin-top:-44px;background:#fff}
 .search-box{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--item);color:var(--text);font-size:14px;margin-bottom:12px;outline:none}
 .sub-item,.countdown-box{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--item);padding:12px;border-radius:10px;border:1px solid var(--bd);margin-bottom:9px}
 .sub-info strong{display:block;font-size:14px}
@@ -69,13 +69,11 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--sub)}
   <p>Graduate School of Science & Technology</p>
   <span class="badge">1st Semester • Batch 2083</span>
 </header>
-
 <div class="tabs">
   <button class="tab-btn active" onclick="openTab('notes',this)">📚 Notes</button>
   <button class="tab-btn" onclick="openTab('routine',this)">📅 Routine</button>
   <button class="tab-btn" onclick="openTab('community',this)">🤝 Community</button>
 </div>
-
 <div class="container">
   <div class="card notice-card">
     <div class="notice-head">
@@ -86,7 +84,6 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--sub)}
       <iframe class="notice-frame" title="MU CSIT Live Notice" src="https://google.com"></iframe>
     </div>
   </div>
-
   <div id="notes" class="section active">
     <div class="card">
       <h3>📖 Course Materials</h3>
@@ -108,7 +105,6 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--sub)}
       </div>
     </div>
   </div>
-
   <div id="routine" class="section">
     <div class="card">
       <h3>⏰ Daily Class Schedule (10:00 AM)</h3>
@@ -123,7 +119,6 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--sub)}
       </table>
     </div>
   </div>
-
   <div id="community" class="section">
     <div class="card">
       <h3>🤝 Faculty & Student Network</h3>
@@ -139,10 +134,74 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--sub)}
     </div>
   </div>
 </div>
-
 <footer>
   <p>Mid-West University • B.Sc. CSIT Student Initiative</p>
   <p style="margin-top:4px">Designed & Developed by <strong>Umesh Shahi</strong></p>
 </footer>
-
 <script>
+const PORTAL_URL = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://github.io';
+const EXAM_DATE = '2027-04-15';
+const $ = id => document.getElementById(id);
+function openTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  $(id).classList.add('active');
+  btn.classList.add('active');
+}
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  $('themeBtn').innerText = dark ? '☀️ Light Mode' : '🌙 Dark Mode';
+}
+function toggleTheme() {
+  const dark = !document.body.classList.contains('dark');
+  applyTheme(dark);
+  localStorage.setItem('mu_csit_dark', dark ? '1' : '0');
+}
+function filterSubjects() {
+  const q = $('searchInput').value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.sub-item').forEach(el => {
+    const ok = el.innerText.toLowerCase().includes(q);
+    el.style.display = ok ? 'flex' : 'none';
+    if (ok) shown++;
+  });
+  $('emptyMsg').style.display = shown ? 'none' : 'block';
+}
+function highlightCurrentClass() {
+  const now = new Date();
+  if (now.getDay() === 6) return;
+  const mins = now.getHours() * 60 + now.getMinutes();
+  document.querySelectorAll('tr[data-start]').forEach(r => {
+    r.classList.toggle('now-class', mins >= +r.dataset.start && mins < +r.dataset.end);
+  });
+}
+function updateCountdown() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.ceil((new Date(EXAM_DATE + 'T00:00:00') - today) / 86400000);
+  $('examDateLabel').innerText = 'Target: ' + EXAM_DATE;
+  $('daysLeft').innerText = diff > 0 ? diff + ' days' : 'Exam time';
+}
+function copyPortalLink() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(PORTAL_URL)
+      .then(() => { $('shareStatus').innerText = 'लिंक कपी भयो: ' + PORTAL_URL; })
+      .catch(() => prompt('यो लिंक कपी गर:', PORTAL_URL));
+  } else {
+    prompt('यो लिंक कपी गर:', PORTAL_URL);
+  }
+}
+function shareSite() {
+  if (navigator.share) {
+    navigator.share({ title: 'MU B.Sc. CSIT Portal', text: 'MU B.Sc. CSIT 1st Semester Notes, Routine & Notice:', url: PORTAL_URL }).catch(() => {});
+  } else {
+    copyPortalLink();
+  }
+}
+applyTheme(localStorage.getItem('mu_csit_dark') === '1');
+highlightCurrentClass();
+updateCountdown();
+</script>
+</body>
+  </html>
+  
